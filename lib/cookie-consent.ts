@@ -29,7 +29,9 @@ export function readCookieConsent(): CookieConsentState | null {
   if (!raw) return null
 
   try {
-    const parsed = JSON.parse(raw) as Partial<CookieConsentState>
+    const parsed = JSON.parse(raw) as Partial<CookieConsentState> & {
+      analytics?: boolean
+    }
     if (parsed.choice !== "accepted" && parsed.choice !== "rejected") return null
 
     // Backward compatibility for older consent payload.

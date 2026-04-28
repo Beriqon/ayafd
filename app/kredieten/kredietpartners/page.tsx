@@ -13,7 +13,13 @@ export const metadata: Metadata = {
     "Kredietpartners en vergelijking: hoe wij aanbieders beoordelen op rente, voorwaarden en flexibiliteit.",
 }
 
-const partnerLogos = [
+type PartnerLogo = {
+  name: string
+  src: string
+  imageClassName?: string
+}
+
+const partnerLogos: readonly PartnerLogo[] = [
   { name: "Nationale Nederlanden", src: "/partners/nationalenederlandenlogo-removebg-preview.png" },
   { name: "Centraal Beheer", src: "/partners/centraalbeheerlogo.png" },
   { name: "ABN AMRO", src: "/partners/abnlogo-removebg-preview.png" },
@@ -22,7 +28,7 @@ const partnerLogos = [
   { name: "Syntrus Hypotheken", src: "/partners/syntrus-removebg-preview.png" },
   { name: "Attens Hypotheken", src: "/partners/attens-removebg-preview.png" },
   { name: "a.s.r.", src: "/partners/asrverzekering-removebg-preview.png" },
-] as const
+]
 
 export default function KredietpartnersPage() {
   return (
