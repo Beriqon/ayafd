@@ -39,6 +39,13 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  /* AYA merk (Facebook / pand): navy, royal, lime-accent */
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-royal: var(--brand-royal);
+  --color-brand-royal-mid: var(--brand-royal-mid);
+  --color-brand-royal-deep: var(--brand-royal-deep);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-deep: var(--brand-navy-deep);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -49,24 +56,36 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /*
+   * AYA Financiële Diensten — merkpalet (o.a. Facebook / pand):
+   * navy #1a365d, royal blue, lime #a3e635 (spaarzaam als accent)
+   */
+  --brand-navy: #1a365d;
+  --brand-navy-deep: #152a4a;
+  --brand-royal: #2c5282;
+  --brand-royal-mid: #3b6cb5;
+  --brand-royal-deep: #234876;
+  --brand-lime: #a3e635;
+
+  /* Premium basis: meer diepte, rustigere vlakken, sterkere CTA-contrast */
+  --background: #e4eaf4;
+  --foreground: #132238;
+  --card: #ffffff;
+  --card-foreground: #132238;
+  --popover: #ffffff;
+  --popover-foreground: #132238;
+  --primary: #152a4a;
+  --primary-foreground: #f8fafc;
+  --secondary: #dfe8f4;
+  --secondary-foreground: #152a4a;
+  --muted: #e8eef6;
+  --muted-foreground: #4a5a70;
+  --accent: #dce6f4;
+  --accent-foreground: #152a4a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #c8d4e6;
+  --input: #c8d4e6;
+  --ring: #3b6cb5;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -123,8 +142,238 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(
+        ellipse 130% 70% at 50% -18%,
+        color-mix(in srgb, var(--brand-royal) 22%, transparent),
+        transparent 58%
+      ),
+      radial-gradient(
+        circle at 100% 0%,
+        color-mix(in srgb, var(--brand-navy-deep) 14%, transparent),
+        transparent 42%
+      ),
+      radial-gradient(
+        circle at 0% 100%,
+        color-mix(in srgb, var(--brand-lime) 5%, transparent),
+        transparent 38%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--background) 88%, white) 0%,
+        var(--background) 45%,
+        color-mix(in srgb, var(--background) 92%, var(--brand-navy)) 100%
+      );
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* Sitebreed: afwisselende sectie-achtergronden (duidelijk “nieuw blok” bij scrollen) */
+@layer utilities {
+  .site-section-light {
+    background: linear-gradient(
+      180deg,
+      #fbfdff 0%,
+      #f2f6fb 38%,
+      #e9f0f8 100%
+    );
+    position: relative;
+    isolation: isolate;
+    border-top-color: transparent;
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, white 70%, transparent),
+      0 1px 0 0 color-mix(in srgb, var(--brand-navy) 6%, transparent);
+  }
+
+  .site-section-cool {
+    background: linear-gradient(
+      168deg,
+      #c8d8ee 0%,
+      #d6e2f2 35%,
+      #e2ebf7 100%
+    );
+    position: relative;
+    isolation: isolate;
+    border-top-color: transparent;
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.5),
+      0 24px 48px -32px color-mix(in srgb, var(--brand-navy) 18%, transparent);
+  }
+
+  .site-section-soft {
+    background: linear-gradient(
+      180deg,
+      #eaf0f8 0%,
+      #f4f7fc 50%,
+      #fafcfe 100%
+    );
+    position: relative;
+    isolation: isolate;
+    border-top-color: transparent;
+    box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--border) 40%, transparent);
+  }
+
+  /* Diep navy sectie voor contrast (optioneel) */
+  .site-section-navy {
+    background: linear-gradient(
+      160deg,
+      var(--brand-navy-deep) 0%,
+      var(--brand-navy) 45%,
+      var(--brand-royal-deep) 100%
+    );
+    position: relative;
+    isolation: isolate;
+    border-top-color: transparent;
+    color: #f8fafc;
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+  }
+
+  .site-section-light::before,
+  .site-section-cool::before,
+  .site-section-soft::before,
+  .site-section-navy::before {
+    content: "";
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    top: -2rem;
+    height: 2.8rem;
+    background: inherit;
+    transform: skewY(-1.8deg);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .site-section-light::after,
+  .site-section-cool::after,
+  .site-section-soft::after,
+  .site-section-navy::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--brand-royal-mid) 30%, transparent) 18%,
+      color-mix(in srgb, var(--brand-navy) 20%, transparent) 50%,
+      color-mix(in srgb, var(--brand-royal-mid) 30%, transparent) 82%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .site-section-light > :not(.pointer-events-none),
+  .site-section-cool > :not(.pointer-events-none),
+  .site-section-soft > :not(.pointer-events-none),
+  .site-section-navy > :not(.pointer-events-none) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .site-section-cta-wrap {
+    background: linear-gradient(
+      180deg,
+      #e1e8f2 0%,
+      var(--background) 72%
+    );
+  }
+
+  .process-line-flow {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--brand-navy) 20%, transparent) 0%,
+      var(--brand-navy) 35%,
+      color-mix(in srgb, var(--brand-royal) 55%, white) 50%,
+      var(--brand-navy) 65%,
+      color-mix(in srgb, var(--brand-navy) 20%, transparent) 100%
+    );
+    background-size: 220% 100%;
+    animation: process-line-slide 6.5s linear infinite;
+  }
+
+  .process-step-dot {
+    background: var(--brand-navy);
+  }
+
+  @keyframes process-line-slide {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -20% 0;
+    }
+  }
+
+  /* Premium surfaces & schaduwen (herbruikbaar) */
+  .shadow-premium-sm {
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--brand-navy) 8%, transparent),
+      0 8px 24px -12px color-mix(in srgb, var(--brand-navy) 14%, transparent);
+  }
+
+  .shadow-premium-md {
+    box-shadow:
+      0 2px 4px color-mix(in srgb, var(--brand-navy) 6%, transparent),
+      0 16px 40px -16px color-mix(in srgb, var(--brand-navy) 18%, transparent);
+  }
+
+  .shadow-premium-lg {
+    box-shadow:
+      0 4px 8px color-mix(in srgb, var(--brand-navy) 10%, transparent),
+      0 28px 56px -20px color-mix(in srgb, var(--brand-navy) 22%, transparent);
+  }
+
+  .surface-glass {
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, white 55%, var(--border));
+    box-shadow: var(--tw-shadow, 0 0 #0000), 0 1px 0 0 color-mix(in srgb, white 40%, transparent);
+  }
+
+  .surface-elevated {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--card) 100%, white) 0%,
+      var(--card) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--border) 85%, var(--brand-navy));
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--brand-navy) 8%, transparent),
+      0 8px 24px -12px color-mix(in srgb, var(--brand-navy) 14%, transparent);
+  }
+
+  .section-divider-glow {
+    position: relative;
+  }
+
+  .section-divider-glow::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(72rem, 100%);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--brand-royal-mid) 45%, transparent),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(48px);
+    pointer-events: none;
   }
 }
