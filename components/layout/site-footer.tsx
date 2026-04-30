@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { MapPin, Phone, Building2 } from "lucide-react"
+import { MapPin, Phone, Building2, Mail } from "lucide-react"
 
 import { Logo } from "@/components/logo"
 import { CookieSettingsLink } from "@/components/layout/cookie-settings-link"
@@ -75,6 +75,15 @@ export function SiteFooter() {
                     className="font-medium text-foreground transition-colors hover:text-primary"
                   >
                     {siteConfig.phone}
+                  </a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Mail className="size-4 shrink-0 text-primary" aria-hidden />
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="font-medium text-foreground transition-colors hover:text-primary"
+                  >
+                    {siteConfig.email}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">

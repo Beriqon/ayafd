@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { Resend } from "resend"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -34,8 +35,54 @@ export async function POST(request: Request) {
       )
     }
 
-    // In productie: koppel aan e-mail (Resend, SendGrid) of CRM-webhook.
-    console.info("[contact]", { name, email, phone, messageLength: message.length })
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { error: "E-mailservice is niet geconfigureerd." },
+        { status: 500 }
+      )
+    }
+
+    if (!process.env.CONTACT_TO_EMAIL) {
+      return NextResponse.json(
+        { error: "Ontvangeradres ontbreekt in de configuratie." },
+        { status: 500 }
+      )
+    }
+
+    const resend = new Resend(process.env.RESEND_API_KEY)
+    const phoneLine = phone ? phone : "Niet opgegeven"
+
+    const { error } = await resend.emails.send({
+      from: "AYA Contact <onboarding@resend.dev>",
+      to: process.env.CONTACT_TO_EMAIL,
+      replyTo: email,
+      subject: `Nieuw contactbericht van ${name}`,
+      text: [
+        "Nieuw contactbericht via ayafd.nl",
+        "",
+        `Naam: ${name}`,
+        `E-mail: ${email}`,
+        `Telefoon: ${phoneLine}`,
+        "",
+        "Bericht:",
+        message,
+      ].join("\n"),
+      html: `
+        <h2>Nieuw contactbericht via ayafd.nl</h2>
+        <p><strong>Naam:</strong> ${name}</p>
+        <p><strong>E-mail:</strong> ${email}</p>
+        <p><strong>Telefoon:</strong> ${phoneLine}</p>
+        <p><strong>Bericht:</strong></p>
+        <p>${message.replace(/\n/g, "<br />")}</p>
+      `,
+    })
+
+    if (error) {
+      return NextResponse.json(
+        { error: "Versturen mislukt. Probeer het later opnieuw." },
+        { status: 502 }
+      )
+    }
 
     return NextResponse.json({ ok: true })
   } catch {

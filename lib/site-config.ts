@@ -13,7 +13,7 @@ export const siteConfig = {
   },
   phone: "+31 (0)55 203 2140",
   phoneHref: "tel:+31552032140",
-  email: "info@ayafinancielediensten.nl",
+  email: "info@ayafd.nl",
   kvk: "68230124",
   whatsapp: "31657796661",
   founded: 2013,
