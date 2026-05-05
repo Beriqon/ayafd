@@ -20,14 +20,14 @@ type PartnerLogo = {
 }
 
 const partnerLogos: readonly PartnerLogo[] = [
-  { name: "Nationale Nederlanden", src: "/partners/nationalenederlandenlogo-removebg-preview.png" },
-  { name: "Centraal Beheer", src: "/partners/centraalbeheerlogo.png" },
-  { name: "ABN AMRO", src: "/partners/abnlogo-removebg-preview.png" },
-  { name: "ING", src: "/partners/inglogo-removebg-preview.png", imageClassName: "h-14" },
-  { name: "Rabobank", src: "/partners/rabologo-removebg-preview.png", imageClassName: "h-14" },
-  { name: "Syntrus Hypotheken", src: "/partners/syntrus-removebg-preview.png" },
-  { name: "Attens Hypotheken", src: "/partners/attens-removebg-preview.png" },
-  { name: "a.s.r.", src: "/partners/asrverzekering-removebg-preview.png" },
+  { name: "Defam", src: "/kredietpartners/defam-removebg-preview.png" },
+  { name: "Financium", src: "/kredietpartners/financium-removebg-preview.png" },
+  {
+    name: "Lender & Spender",
+    src: "/kredietpartners/lender-en-spender-removebg-preview.png",
+    imageClassName: "h-48",
+  },
+  { name: "Qander", src: "/kredietpartners/qander-removebg-preview.png" },
 ]
 
 export default function KredietpartnersPage() {

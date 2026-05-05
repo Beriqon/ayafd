@@ -27,7 +27,7 @@ const partnerLogos: readonly PartnerLogo[] = [
   {
     name: "ING",
     src: "/partners/inglogo-removebg-preview.png",
-    imageClassName: "h-14",
+    imageClassName: "h-24",
   },
   {
     name: "Rabobank",
@@ -37,7 +37,16 @@ const partnerLogos: readonly PartnerLogo[] = [
   { name: "Syntrus Hypotheken", src: "/partners/syntrus-removebg-preview.png" },
   { name: "Attens Hypotheken", src: "/partners/attens-removebg-preview.png" },
   { name: "a.s.r.", src: "/partners/asrverzekering-removebg-preview.png" },
-  { name: "VKG Service & Zekerheid", src: "/partners/vkg-removebg-preview.png" },
+  { name: "Defam", src: "/kredietpartners/defam-removebg-preview.png" },
+  { name: "Financium", src: "/kredietpartners/financium-removebg-preview.png" },
+  {
+    name: "Lender & Spender",
+    src: "/kredietpartners/lender-en-spender-removebg-preview.png",
+    imageClassName: "h-14 scale-[2.8]",
+  },
+  { name: "Qander", src: "/kredietpartners/qander-removebg-preview.png" },
+  { name: "RNHB", src: "/partners/rnhb-removebg-preview.png" },
+  { name: "Romeo FD", src: "/partners/romeofd-removebg-preview.png" },
 ]
 
 export function TrustStrip() {
