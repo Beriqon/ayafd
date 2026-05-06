@@ -25,6 +25,11 @@ const partnerLogos: readonly PartnerLogo[] = [
   { name: "Centraal Beheer", src: "/partners/centraalbeheerlogo.png" },
   { name: "ABN AMRO", src: "/partners/abnlogo-removebg-preview.png" },
   {
+    name: "BNP Paribas Cardif",
+    src: "/partners/bnpparibascardiflogo-removebg-preview.png",
+  },
+  { name: "Credit Life", src: "/partners/creditlifelogo-removebg-preview.png" },
+  {
     name: "ING",
     src: "/partners/inglogo-removebg-preview.png",
     imageClassName: "h-24",
@@ -37,6 +42,10 @@ const partnerLogos: readonly PartnerLogo[] = [
   { name: "Syntrus Hypotheken", src: "/partners/syntrus-removebg-preview.png" },
   { name: "Attens Hypotheken", src: "/partners/attens-removebg-preview.png" },
   { name: "a.s.r.", src: "/partners/asrverzekering-removebg-preview.png" },
+  {
+    name: "Nationale Waarborg",
+    src: "/partners/nationale-waarborg-logo-removebg-preview.png",
+  },
   { name: "Defam", src: "/kredietpartners/defam-removebg-preview.png" },
   { name: "Financium", src: "/kredietpartners/financium-removebg-preview.png" },
   {
